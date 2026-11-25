@@ -537,8 +537,9 @@ export function GlobeExplorer({ mode, intro }: { mode: 'home' | 'map'; intro?: R
       if (m.kind === 'cluster') {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'globe-pin';
-        b.textContent = t('site.explore.cluster', { n: m.members?.length ?? 0 });
+        // A plain dot, no text: a "n registered places" label covered country and city names.
+        b.className = 'globe-pin globe-pin--dot';
+        b.title = t('site.explore.cluster', { n: m.members?.length ?? 0 });
         b.setAttribute('aria-label', `${t('site.explore.cluster', { n: m.members?.length ?? 0 })}: ${m.label}`);
         b.dataset.testid = 'pin-cluster';
         b.onclick = (e) => {
@@ -553,10 +554,10 @@ export function GlobeExplorer({ mode, intro }: { mode: 'home' | 'map'; intro?: R
       if (m.kind === 'pin') {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = altitude < 1.5 ? 'globe-pin' : 'globe-pin globe-pin--dot';
-        b.textContent = altitude < 1.5 ? m.label : '';
+        // Always a dot: a written name covered the country and city names around it.
+        b.className = 'globe-pin globe-pin--dot';
         b.setAttribute('aria-label', m.label);
-        b.title = t('site.explore.pin_title');
+        b.title = `${m.label}: ${t('site.explore.pin_title')}`;
         b.dataset.testid = `pin-${m.region?.id ?? ''}`;
         b.onclick = (e) => {
           e.stopPropagation();
